@@ -103,7 +103,8 @@ Caches and runtime
   The mixed-profile stage can also reuse results/score_mixed_assignments.csv.
   Use --fresh to bypass all caches, or remove only the setting CSV you intend
   to rerun. Rerun from the root to propagate any changes to figures and tables.
-  A saved-result knit takes seconds on the development Mac. The independent
+  The complete cached workflow took about 15 seconds in a clean clone on the
+  development Mac. The independent
   simulation checks took about 14 minutes in overlapping jobs using R 4.5.3
   on Apple Silicon, with Accelerate for the later jobs. Allow tens of minutes
   for a serial run or a different BLAS implementation.
