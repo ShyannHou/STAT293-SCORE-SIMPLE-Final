@@ -1,0 +1,106 @@
+"index","gml_id","title","label","degree","score_cluster","score_ratio","legacy_cluster"
+1,0,"1000 Years for Revenge","n",6,2,-2.21282345897117,1
+2,1,"Bush vs. the Beltway","c",4,2,-2.93060747149754,1
+3,2,"Charlie Wilson's War","c",4,1,-0.685368580226289,2
+4,3,"Losing Bin Laden","c",23,2,-3.44611109833057,1
+5,4,"Sleeping With the Devil","n",8,1,-0.151143514743556,2
+6,5,"The Man Who Warned America","c",7,2,-1.7993870437238,1
+7,6,"Why America Slept","n",11,2,-2.45716639158803,1
+8,7,"Ghost Wars","n",8,1,-0.211956160863852,2
+9,8,"A National Party No More","c",25,2,-3.59370093572689,1
+10,9,"Bush Country","c",16,2,-3.11463624904603,1
+11,10,"Dereliction of Duty","c",15,2,-3.58920573122727,1
+12,11,"Legacy","c",18,2,-3.50653251519413,1
+13,12,"Off with Their Heads","c",25,2,-3.59623934685765,1
+14,13,"Persecution","c",13,2,-3.6245618348437,1
+15,14,"Rumsfeld's War","c",9,2,-2.86079747566421,1
+16,15,"Breakdown","c",5,2,-3.63853274959756,1
+17,16,"Betrayal","c",3,2,-3.61578376643367,1
+18,17,"Shut Up and Sing","c",5,2,-3.65658349637105,1
+19,18,"Meant To Be","n",3,2,-3.44345778191718,1
+20,19,"The Right Man","c",5,2,-2.13272450971175,1
+21,20,"Ten Minutes from Normal","c",10,2,-2.94773387040473,1
+22,21,"Hillary's Scheme","c",5,2,-3.64967456769247,1
+23,22,"The French Betrayal of America","c",7,2,-3.41639933348452,1
+24,23,"Tales from the Left Coast","c",9,2,-3.70877221462607,1
+25,24,"Hating America","c",9,2,-3.43506878738631,1
+26,25,"The Third Terrorist","c",5,2,-3.32628003866487,1
+27,26,"Endgame","c",9,2,-3.44984347395501,1
+28,27,"Spin Sisters","c",9,2,-3.62118586675282,1
+29,28,"All the Shah's Men","n",3,1,0.267046916952747,2
+30,29,"Dangerous Dimplomacy","c",4,2,-2.65829497933887,1
+31,30,"The Price of Loyalty","l",20,1,0.274945139126396,2
+32,31,"House of Bush, House of Saud","l",11,1,0.259496348359363,2
+33,32,"The Death of Right and Wrong","c",5,2,-3.73123171910304,1
+34,33,"Useful Idiots","c",9,2,-3.74936197217092,1
+35,34,"The O'Reilly Factor","c",5,2,-3.85897341527035,1
+36,35,"Let Freedom Ring","c",10,2,-3.75320886974684,1
+37,36,"Those Who Trespass","c",5,2,-3.75169260458382,1
+38,37,"Bias","c",7,2,-3.7615164893602,1
+39,38,"Slander","c",7,2,-3.77447191144149,1
+40,39,"The Savage Nation","c",8,2,-3.74993696680465,1
+41,40,"Deliver Us from Evil","c",18,2,-3.56696646962489,1
+42,41,"Give Me a Break","c",8,2,-3.64378896500747,1
+43,42,"The Enemy Within","c",6,2,-3.72418228775689,1
+44,43,"The Real America","c",5,2,-3.71958751856434,1
+45,44,"Who's Looking Out for You?","c",5,2,-3.70576000531569,1
+46,45,"The Official Handbook Vast Right Wing Conspiracy","c",6,2,-3.583273499789,1
+47,46,"Power Plays","n",4,2,-3.43404570042728,1
+48,47,"Arrogance","c",18,2,-3.65630371366895,1
+49,48,"The Perfect Wife","n",4,2,-2.07643385806399,1
+50,49,"The Bushes","c",8,1,-0.320925945910121,2
+51,50,"Things Worth Fighting For","c",3,2,-2.40098138442757,1
+52,51,"Surprise, Security, the American Experience","n",6,1,-1.08680145306036,2
+53,52,"Allies","c",5,1,-1.5412813063555,2
+54,53,"Why Courage Matters","c",5,2,-1.63075216439433,1
+55,54,"Hollywood Interrupted","c",6,2,-3.72181521967901,1
+56,55,"Fighting Back","c",4,2,-3.52134022510402,1
+57,56,"We Will Prevail","c",4,2,-3.2214212168213,1
+58,57,"The Faith of George W Bush","c",5,2,-2.18547723899532,1
+59,58,"Rise of the Vulcans","c",13,1,-0.212934792487901,2
+60,59,"Downsize This!","l",5,1,0.325483460695138,2
+61,60,"Stupid White Men","l",6,1,0.319628245138169,2
+62,61,"Rush Limbaugh Is a Big Fat Idiot","l",4,1,0.318135495892027,2
+63,62,"The Best Democracy Money Can Buy","l",6,1,0.321934697595639,2
+64,63,"The Culture of Fear","l",4,1,0.325440732494862,2
+65,64,"America Unbound","l",9,1,0.105112354310411,2
+66,65,"The Choice","l",7,1,-0.0136643780698247,2
+67,66,"The Great Unraveling","l",21,1,0.301564736940122,2
+68,67,"Rogue Nation","l",6,1,0.267211594398643,2
+69,68,"Soft Power","l",4,1,0.142270865603955,2
+70,69,"Colossus","n",5,1,-0.18495741345405,2
+71,70,"The Sorrows of Empire","l",7,1,0.292184142302136,2
+72,71,"Against All Enemies","l",15,1,0.28467063173409,2
+73,72,"American Dynasty","l",22,1,0.291782339916644,2
+74,73,"Big Lies","l",21,1,0.307774338861221,2
+75,74,"The Lies of George W. Bush","l",16,1,0.305653380373875,2
+76,75,"Worse Than Watergate","l",16,1,0.297586212592633,2
+77,76,"Plan of Attack","n",13,1,0.251139144178358,2
+78,77,"Bush at War","c",7,1,0.208685980285143,2
+79,78,"The New Pearl Harbor","l",5,1,0.298226895222335,2
+80,79,"Bushwomen","l",8,1,0.305307802070311,2
+81,80,"The Bubble of American Supremacy","l",4,1,0.296268925165212,2
+82,81,"Living History","l",4,1,0.311541348445748,2
+83,82,"The Politics of Truth","l",9,1,0.297590644159163,2
+84,83,"Fanatics and Fools","l",8,1,0.30138502141111,2
+85,84,"Bushwhacked","l",23,1,0.309017967063563,2
+86,85,"Disarming Iraq","l",5,1,0.199882804425392,2
+87,86,"Lies and the Lying Liars Who Tell Them","l",14,1,0.306428558018443,2
+88,87,"MoveOn's 50 Ways to Love Your Country","l",5,1,0.311375805804413,2
+89,88,"The Buying of the President 2004","l",5,1,0.311232625697325,2
+90,89,"Perfectly Legal","l",6,1,0.312046735183255,2
+91,90,"Hegemony or Survival","l",5,1,0.307997161363561,2
+92,91,"The Exception to the Rulers","l",8,1,0.306336046708525,2
+93,92,"Freethinkers","l",3,1,0.307315251684046,2
+94,93,"Had Enough?","l",7,1,0.302375414735878,2
+95,94,"It's Still the Economy, Stupid!","l",7,1,0.30935630201508,2
+96,95,"We're Right They're Wrong","l",4,1,0.29937228506586,2
+97,96,"What Liberal Media?","l",6,1,0.317022175677604,2
+98,97,"The Clinton Wars","l",6,1,0.315788141669533,2
+99,98,"Weapons of Mass Deception","l",5,1,0.317249456498552,2
+100,99,"Dude, Where's My Country?","l",12,1,0.312285138407889,2
+101,100,"Thieves in High Places","l",12,1,0.316577109527517,2
+102,101,"Shrub","l",5,1,0.318671882819499,2
+103,102,"Buck Up Suck Up","l",4,1,-0.0467584800397639,2
+104,103,"The Future of Freedom","n",2,1,0.265505808995413,2
+105,104,"Empire","n",3,1,0.182610108042971,2

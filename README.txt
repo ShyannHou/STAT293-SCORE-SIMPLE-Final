@@ -74,6 +74,8 @@ Figures and tables in FinalReport.pdf
     SIMPLE_final/results/controlled_dimension_counts.csv and controlled_diagnostics.csv.
   Calibrated power table: FinalReport.Rmd. Input:
     SIMPLE_final/results/size_adjusted_power.csv from code/22_size_adjusted_power.R.
+  Hard-membership discussion: SCORE_revised/results/DCBM_summary.csv,
+    from SCORE_revised/code/10_run_dcbm_experiments.R.
   Profile separation figure: FinalReport.Rmd. Input:
     SIMPLE_final/results/final_simulation_summary.csv from code/10_final_analysis.R.
   Book content crosstab and selected-book comparisons:
@@ -98,10 +100,13 @@ Caches and runtime
   The original SIMPLE simulation uses SIMPLE_final/results/final_setting_*.csv,
   the shared DCMM study uses SIMPLE_final/results/controlled/, and the SCORE
   analyses use SCORE_revised/results/dcbm/ and SCORE_revised/results/shared/.
+  The mixed-profile stage can also reuse results/score_mixed_assignments.csv.
   Use --fresh to bypass all caches, or remove only the setting CSV you intend
   to rerun. Rerun from the root to propagate any changes to figures and tables.
-  A saved-result knit takes seconds on the development Mac. A full run takes
-  considerably longer and is dominated by the largest eigendecompositions.
+  A saved-result knit takes seconds on the development Mac. The independent
+  simulation checks took about 14 minutes in overlapping jobs using R 4.5.3
+  on Apple Silicon, with Accelerate for the later jobs. Allow tens of minutes
+  for a serial run or a different BLAS implementation.
   The replicate helper uses up to five or six workers on macOS and Linux,
   depending on the stage, and runs serially on Windows.
 

@@ -1,0 +1,5 @@
+"setting_id","target_degree","pair","graphs","SCORE_same_cluster","SIMPLE_knownK_raw_power","SIMPLE_estimatedK_raw_power","SIMPLE_knownK_calibrated_power","SIMPLE_estimatedK_calibrated_power"
+10,45,"A",2500,0.8924,0.3564,0.1096,0.196,0.042
+10,45,"B",2500,0.3576,0.522,0.5152,0.336,0.352
+12,90,"A",500,0.982,0.556,0.094,0.476,0.082
+12,90,"B",500,0.28,0.762,0.8,0.722,0.764
