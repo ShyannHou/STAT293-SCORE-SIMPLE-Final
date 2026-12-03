@@ -8,7 +8,8 @@ abstract: >-
   membership equality. Both methods see the same 6,000 simulated networks.
   At expected mean degree 90, SCORE rarely separated two nodes with the
   same dominant community, while SIMPLE detected their membership
-  difference in 55.6 percent of graphs at its nominal cutoff. For an
+  difference in 55.6 percent of graphs at its nominal cutoff and 47.6 percent
+  after calibrating the null rejection rate to 5 percent. For an
   equally distant alternative with a different dominant community, the
   two methods had similar detection rates. At expected degree 45, adding
   nodes did little to improve SIMPLE power against the same-community
@@ -26,6 +27,8 @@ geometry: margin=0.8in
 fontsize: 10pt
 header-includes:
   - \usepackage{needspace}
+  - \usepackage{placeins}
+  - \usepackage{float}
 ---
 
 ```{r setup, include=FALSE}
@@ -73,7 +76,9 @@ Let \(\widehat v_1,\ldots,\widehat v_K\) be the retained eigenvectors and \(\wid
        \left(\frac{\widehat v_{k+1}(i)}{\widehat v_1(i)}\right),
        \qquad k=1,\ldots,K-1.
 \]
-In the population, the corresponding ratios cancel the node-specific degree scale. We cluster the rows with Lloyd's \(K\)-means algorithm, using 30 random starts. For the simulation classification metric, we match the estimated labels to the generating labels using the pure nodes.
+Let \(\Pi\) have rows \(\pi_i^\top\) and let \(\Theta=\operatorname{diag}(\theta_i)\). The signal matrix \(H=\Theta\Pi P\Pi^\top\Theta\) has rank \(K\) when \(P\) is nonsingular and \(\Pi\) has full column rank. The mean of the zero-diagonal adjacency matrix is \(H-\operatorname{diag}(H)\). Under spectral separation, the leading adjacency eigenvectors carry information about the low-rank signal. The eigenvectors \(V\) of that signal span the columns of \(\Theta\Pi\), so \(V(i,:)=\theta_i\pi_i^\top B\) for an invertible \(B\). The population ratios cancel \(\theta_i\). Under DCBM they take one value per community. Under DCMM the pure communities give the vertices of a simplex in ratio space, and mixed profiles lie on or inside it (Jin, Ke and Luo, 2024). Two points in that simplex can share a fitted cluster even when their profiles differ.
+
+We cluster the rows with Lloyd's \(K\)-means algorithm, using 30 random starts. For the simulation classification metric, we match the estimated labels to the generating labels using the pure nodes.
 
 For SIMPLE, let \(\widehat r_i\) denote the vector of **untruncated** ratios for node \(i\). We test \(\pi_i=\pi_j\) with
 \[
@@ -96,7 +101,7 @@ Writing \(\widehat\sigma_{ab}^2\) for the squared residual at edge \((a,b)\), th
  &+\widehat\sigma_{ij}^2 [a_i(j)-a_j(i)][a_i(j)-a_j(i)]^\top.
 \end{aligned}
 \]
-The last term accounts for the shared edge. We use refined eigenvalues to reconstruct the residuals and raw sample eigenvalues in the coefficients. The test uses a \(\chi^2_{K-1}\) reference, which relies on sufficient signal and a well-behaved covariance. We first compare both methods with true \(K=3\). For SIMPLE we separately run the paper's threshold rule, taking the larger of two and the number of squared adjacency eigenvalues above \(2.01\log(n)d_{\max}\), where \(d_{\max}\) is the largest observed degree.
+The last term accounts for the shared edge. We use refined eigenvalues to reconstruct the residuals and raw sample eigenvalues in the coefficients. The test uses a \(\chi^2_{K-1}\) reference under the model and regularity conditions. SCORE’s recovery guarantees are for DCBM. SIMPLE’s degree-corrected theory assumes enough pure nodes in each community, bounded \(\theta_{\max}/\theta_{\min}\), sufficiently strong spectral signal, and a well-conditioned covariance. We first compare both methods with true \(K=3\). For SIMPLE we separately run the paper's threshold rule, taking the larger of two and the number of squared adjacency eigenvalues above \(2.01\log(n)d_{\max}\), where \(d_{\max}\) is the largest observed degree.
 
 
 # Numerical experiments
@@ -110,6 +115,8 @@ The first node has reference profile \((0.2,0.6,0.2)\). In the equal-profile con
 We vary \(n=420,800,1500\) at expected degree 45 and \(c=2\), then vary \(c=1,2,4\) at \(n=800\) and degree 45. We also use degree 90 at \(n=800,c=2\). Each setting has 500 graphs with equal profiles and 500 with different profiles, for 6,000 graphs. SCORE and SIMPLE use the identical adjacency matrix in each repetition.
 
 To compare pair decisions, we count different SCORE cluster labels as evidence of a profile difference. For SIMPLE we count rejection at nominal 5%. An affirmative decision under equal profiles is a false positive, and an affirmative decision under different profiles is a detection. We report the paired difference with its Monte Carlo standard error, calculated from the two decisions on each graph. For the SIMPLE dimension comparison, we calibrate power using the fifth percentile of the null p-values as the rejection cutoff on a separate set of alternative graphs.
+
+The earlier SIMPLE design uses \(n=420\) and \(\theta_i=\sqrt{0.55}/U_i\), with \(U_i\) uniform on \([1,c]\) and 500 graphs per setting. The expected mean degree is free to vary. With \(c=2\), the mean degree is about 49. We set the comparison profile to \((s,1-2s,s)\) for \(s=0.20,0.15,0.10,0.05,0\), giving distances from zero to \(\sqrt{0.24}\) from the reference. A separate sweep fixes \(s=0.20\) and varies \(c=1,2,4\), as mean degree falls from about 102 to 22.
 
 ## Head-to-head pair decisions
 
@@ -130,9 +137,11 @@ knitr::kable(format_pair(baseline), booktabs=TRUE,row.names=FALSE,
 The distinction between the alternatives is clearest at degree 90. Under A, SCORE separates a mixed node from a pure node in the same dominant community in only `r p(cell(12,"A")$score)` of runs; SIMPLE detects the difference in `r p(cell(12,"A")$simple)` at its nominal cutoff. Under B, their detection rates are `r p(cell(12,"B")$score)` and `r p(cell(12,"B")$simple)`. For B the corresponding false-positive rates are `r p(cell(11,"B")$score)` and `r p(cell(11,"B")$simple)`. At degree 45, the false-positive rates for A are `r p(cell(2,"A")$score)` and `r p(cell(2,"A")$simple)`. The different operating sizes matter when comparing raw power; apparent agreement in an alternative condition can coexist with a different rate of false alarms.
 
 
+Both rules struggle for pair A at expected degree 45. SCORE separates the pair in `r p(cell(5,"A")$score)` of graphs, and SIMPLE's calibrated power at true dimension is `r p(subset(power, n == 800 & target_degree == 45 & c == 2 & method == "known")$adjusted_power)`. With the threshold dimension, SIMPLE's calibrated power for A is about 8% at either degree.
+
 ## Sensitivity on the same graphs
 
-```{r sensitivity, fig.width=7.1, fig.height=4.2, fig.cap="Both pair rules fitted at true K. Points average the decisions over 500 graphs. A higher curve means more false positives under equal profiles or more detections under different profiles."}
+```{r sensitivity, fig.width=7.1, fig.height=4.2, fig.cap="Both pair rules fitted at true K. Each point uses 500 independent graphs, so its binomial Monte Carlo standard error is at most about 2.2 percentage points. A higher curve means more false positives under equal profiles or more detections under different profiles."}
 n_grid <- subset(pair_summary,target_degree==45 & c==2)
 n_grid$Axis <- "Node count (degree 45, c = 2)"
 n_grid$Setting <- factor(n_grid$n, levels=c(420,800,1500), labels=c("420","800","1500"))
@@ -207,7 +216,7 @@ knitr::kable(data.frame(Nodes=v$n,Variance=ifelse(v$method=="known","Estimated",
   Rate=p(v$rate),Interval=paste(p(v$lower),"to",p(v$upper))),
   booktabs=TRUE,row.names=FALSE,
   col.names=c("Nodes","Edge variance","Null rejection","95% Wilson interval"),
-  caption="Replacing the estimated residual variance with the generating Bernoulli variance. Both versions use sample eigenvectors, sample eigenvalues and true K.")
+  caption="Replacing the estimated residual variance with the generating Bernoulli variance. Both versions use sample eigenvectors, sample eigenvalues and true K. Intervals use Wilson (1927).")
 ```
 
 At degree 45 the estimated-variance test rejects equal profiles in 10.4% of graphs with \(n=800\). Using the generating edge variances \(H_{ij}(1-H_{ij})\) reduces that rate to 5.6%. At \(n=420\), the rate drops from 13.8% to 9.2%. Because all other parts of the statistic stay fixed, the changes isolate the contribution of the variance estimate in these settings. The smaller graph still over-rejects after this substitution, so other finite-sample effects remain.
@@ -246,7 +255,7 @@ knitr::kable(data.frame(Degree=v$target_degree,Pair=v$Pair,Dimension=v$K_choice,
 
 At degree 90, removing the second ratio coordinate reduces calibrated power for A from `r p(power90[["known"]])` to `r p(power90[["estimated"]])`. For B, the known and threshold dimensions give `r p(power90[["rotated_known"]])` and `r p(power90[["rotated_estimated"]])`, with overlapping intervals. The two alternatives are equally far from the reference in membership space. At degree 90, the mean absolute gap in the one population ratio coordinate retained at \(K=2\) was `r sprintf("%.3f", gap90$population_gap_A_K2)` for A and `r sprintf("%.3f", gap90$population_gap_B_K2)` for B. B retained a much larger separation along that coordinate, consistent with its higher power at \(K=2\).
 
-```{r separation, fig.width=6.7, fig.height=2.5, fig.cap="SIMPLE rejection against profile separation in the original n = 420, c = 2 design. Vertical intervals are 1.96 Monte Carlo SEs. Distance zero is the null."}
+```{r separation, fig.width=6.7, fig.height=2.35, fig.pos="H", fig.cap="SIMPLE rejection against profile separation in the original n = 420, c = 2 design. Vertical intervals are 1.96 Monte Carlo SEs. Distance zero is the null."}
 sep <- subset(original,n==420 & heterogeneity==2)
 ggplot(sep,aes(distance,rejection)) + geom_line(colour="#2166AC") +
   geom_pointrange(aes(ymin=pmax(0,rejection-1.96*mcse),ymax=pmin(1,rejection+1.96*mcse)),
@@ -257,9 +266,17 @@ ggplot(sep,aes(distance,rejection)) + geom_line(colour="#2166AC") +
 
 In the original profile separation experiment, increasing distance from the reference raised raw rejection from about 16% at the smallest nonzero distance to about 37% at the largest one. The zero-distance rejection rate shows why the curve is best read alongside the calibration diagnostics.
 
+\Needspace{11\baselineskip}
+
+## SCORE under hard memberships
+
+We also simulate from SCORE's DCBM with two equally probable communities and \(n=500\). Degree scales are log-normal with log-scale standard deviation 0.55, rescaled so the largest equals 2.5. We fix the within-community matrix entry at 0.08 and vary the between-community entry from 0.005 to 0.08. A separate sparsity sweep fixes the between-community entry at 0.02 and multiplies the block matrix by factors from 0.25 to 1.5. Each setting uses 100 independent graphs and \(K=2\). We measure error after matching the fitted and true labels.
+
+With the within-community entry held fixed, raising the between-community entry from 0.005 to 0.04 increases mean classification error from 7.7% to 40.6%. Multiplying the entire matrix by 0.25 instead of 1 increases error from 15.6% to 46.4%, even though the relative contrast is unchanged. Both weak separation and fewer edges can make a hard partition unreliable.
+
 # Real-data application
 
-We analyze the Amazon co-purchase network of 105 political books compiled by Valdis Krebs around the 2004 U.S. election, distributed in Mark Newman's network data collection. The GML file contains titles and content labels (43 liberal, 49 conservative and 13 neutral). We used igraph to read the file, collapse edges to an undirected graph, and remove duplicate edges and loops. Both methods use the same binary adjacency with 441 edges and zero diagonal. We use \(K=2\) as in Fan et al.'s application. The raw threshold count is zero on this graph.
+We analyze the Amazon co-purchase network of 105 political books compiled by Valdis Krebs around the 2004 U.S. election, distributed in Mark Newman's network data collection. The GML file contains titles and content labels (43 liberal, 49 conservative and 13 neutral). We used igraph to read the file, collapse edges to an undirected graph, and remove duplicate edges and loops. Both methods use the same binary adjacency with 441 edges and zero diagonal. We use \(K=2\) as in Fan et al.'s application. The mean degree is 8.4, well below 45 and 90 in the shared simulations. The excess null rejections at degree 45 make us cautious about the chi-square p-values in this sparser graph. The raw threshold count is zero, which also gives little reassurance about the strength of the empirical spectral signal. We use the co-purchase graph to look for broad partisan clusters and treat the neutral books as candidates for mixed membership. Their content labels do not determine individual membership weights.
 
 ```{r labels}
 knitr::kable(as.data.frame.matrix(label_table),booktabs=TRUE,
@@ -280,6 +297,8 @@ Four of the five books differ from most of their conservative-labelled counterpa
 knitr::include_graphics("SCORE_revised/figures/political_books_SCORE_ordered_heatmap.png")
 ```
 
+\Needspace{8\baselineskip}
+
 ```{r books-table}
 knitr::kable(data.frame(Group=ifelse(book_groups$same_SCORE_cluster,"Within","Between"),
   Pairs=book_groups$pairs, Raw=book_groups$raw_rejections,BY=book_groups$BY_rejections,Holm=book_groups$Holm_rejections),
@@ -289,13 +308,13 @@ knitr::kable(data.frame(Group=ifelse(book_groups$same_SCORE_cluster,"Within","Be
 
 The deterministic two-center initialization and the 30-start fit agree on all pairwise cluster assignments. Increasing SIMPLE's covariance eigenvalue floor from \(10^{-10}\) to \(10^{-8}\) leaves every computed p-value unchanged at the saved precision. The chi-square approximation can still be inaccurate in a network of this size, and the pairwise tests share nodes and edges. We therefore show both the Benjamini--Yekutieli adjustment (Benjamini and Yekutieli, 2001) and Holm adjustment (Holm, 1979). A small p-value gives evidence of unequal profiles in the fitted dimension. The follow-up question of individual mixed membership requires estimating the weights themselves, for example with Mixed-SCORE (Jin, Ke and Luo, 2024).
 
+\FloatBarrier
+
 # Discussion and conclusions
 
 For a network-wide partition or a comparison involving a change in the dominant community, SCORE gives an interpretable starting point. At expected degree 90 its pair separation rate for B was near that of the SIMPLE decision, with fewer false positives in that condition. For a comparison within one dominant community, a cluster label cannot capture all profile information. At degree 90, SCORE rarely separated pair A, while known-dimension SIMPLE detected the difference in more than half the runs at the nominal cutoff. Power was `r p(power90[["known"]])` after calibrating the cutoff to address the elevated false-positive rate.
 
 In our sparse comparisons, the choice involves errors as well as detections. At degree 45, a different SCORE label gave more false alarms than known-dimension SIMPLE for the A pair at \(n=800,c=2\). SIMPLE also had inflated null rejection, which improved when we supplied the true Bernoulli edge variances. Adding nodes without also increasing expected degree did little for power against A. Losing a ratio coordinate could erase most of the signal for A while leaving B detectable, so a practical application should examine what spectral information the proposed dimension retains.
-
-The separate two-community DCBM experiments provide a check under SCORE's own membership model. At \(n=500\), raising the between-community probability parameter from 0.005 to 0.04 at fixed within-community parameter 0.08 increased mean classification error from 7.7% to 40.6%. Both the amount of separation and the number of connections matter before interpreting a hard partition.
 
 The books show how to combine the methods: use the partition to orient the analysis, then examine prespecified or clearly exploratory comparisons within and across those groups. The simulations use fixed profiles and a particular connectivity matrix. Applying a data-driven dimension to both methods and studying alternative connectivity models would extend the comparison. In the books application, external content labels are useful for interpretation, and the co-purchase graph alone does not supply the true latent profile of any book.
 
@@ -323,10 +342,16 @@ Jin, J. (2015). Fast community detection by SCORE. *Annals of Statistics*, 43(1)
 
 Jin, J., Ke, Z. T., and Luo, S. (2024). Mixed membership estimation for social networks. *Journal of Econometrics*, 239(2), 105369. [doi:10.1016/j.jeconom.2022.12.003](https://doi.org/10.1016/j.jeconom.2022.12.003).
 
-Krebs, V. (2004). Books about U.S. politics, co-purchase network. Distributed in [Mark Newman's network data collection](https://public.websites.umich.edu/~mejn/netdata/).
+Krebs, V. Books about U.S. politics, co-purchase network (books around the 2004 U.S. election). Distributed in [Mark Newman's network data collection](https://public.websites.umich.edu/~mejn/netdata/).
 
 R Core Team (2026). *R: A Language and Environment for Statistical Computing*. R Foundation for Statistical Computing.
 
 Wickham, H. (2016). *ggplot2: Elegant Graphics for Data Analysis*. Springer.
+
+Wickham, H., François, R., Henry, L., Müller, K., and Vaughan, D. (2026). *dplyr: A Grammar of Data Manipulation*. R package version 1.2.1.
+
+Wickham, H., Pedersen, T., and Seidel, D. (2025). *scales: Scale Functions for Visualization*. R package version 1.4.0.
+
+Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158), 209--212. [doi:10.1080/01621459.1927.10502953](https://doi.org/10.1080/01621459.1927.10502953).
 
 Xie, Y. (2025). *knitr: A General-Purpose Package for Dynamic Report Generation in R*. R package version 1.51.
