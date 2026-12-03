@@ -1,5 +1,5 @@
 # Helpers shared by the original and controlled final experiments.
-# Source 01 and 02 first. None of these functions starts an experiment.
+# Source the network models and SIMPLE test functions first.
 
 # A is symmetric adjacency; K is the retained dimension. Optional eigenpairs
 # avoid a second decomposition. Return spectral estimates and a cached covariance.

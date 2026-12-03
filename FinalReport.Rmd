@@ -25,11 +25,11 @@ output:
 geometry: margin=0.8in
 fontsize: 10pt
 header-includes:
-  - \usepackage{float}
+  - \usepackage{needspace}
 ---
 
 ```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE,fig.align="center",fig.pos="H")
+knitr::opts_chunk$set(echo=FALSE,message=FALSE,warning=FALSE,fig.align="center",fig.pos="!htbp")
 library(ggplot2)
 source("common/report_results.R")
 simple <- "SIMPLE_final/results"
@@ -91,7 +91,6 @@ Writing \(\widehat\sigma_{ab}^2\) for the squared residual at edge \((a,b)\), th
 \]
 The last term accounts for the shared edge. We use refined eigenvalues to reconstruct the residuals and raw sample eigenvalues in the coefficients. The test uses a \(\chi^2_{K-1}\) reference, which relies on sufficient signal and a well-behaved covariance. We first compare both methods with true \(K=3\). For SIMPLE we separately run the paper's threshold rule, taking the larger of two and the number of squared adjacency eigenvalues above \(2.01\log(n)d_{\max}\), where \(d_{\max}\) is the largest observed degree.
 
-\newpage
 
 # Numerical experiments
 
@@ -103,7 +102,7 @@ The first node has reference profile \((0.2,0.6,0.2)\). In the equal-profile con
 
 We vary \(n=420,800,1500\) at expected degree 45 and \(c=2\), then vary \(c=1,2,4\) at \(n=800\) and degree 45. We also use degree 90 at \(n=800,c=2\). Each setting has 500 graphs with equal profiles and 500 with different profiles, for 6,000 graphs. SCORE and SIMPLE use the identical adjacency matrix in each repetition.
 
-To compare pair decisions, we count different SCORE cluster labels as evidence of a profile difference. For SIMPLE we count rejection at nominal 5%. An affirmative decision under equal profiles is a false positive, and an affirmative decision under different profiles is a detection. These rates have the same interpretation as empirical operating characteristics, although SCORE has no nominal size or tunable significance cutoff here. We report the paired difference with its Monte Carlo standard error, calculated from the two decisions on each graph. The benchmark for threshold selection elsewhere uses independently calibrated SIMPLE power: we estimate the fifth percentile of the null p-values and apply it to independently simulated alternatives.
+To compare pair decisions, we count different SCORE cluster labels as evidence of a profile difference. For SIMPLE we count rejection at nominal 5%. An affirmative decision under equal profiles is a false positive, and an affirmative decision under different profiles is a detection. We report the paired difference with its Monte Carlo standard error, calculated from the two decisions on each graph. For the SIMPLE dimension comparison, we calibrate power using the fifth percentile of the null p-values as the rejection cutoff on a separate set of alternative graphs.
 
 ## Head-to-head pair decisions
 
@@ -123,7 +122,6 @@ knitr::kable(format_pair(baseline), booktabs=TRUE,row.names=FALSE,
 
 The distinction between the alternatives is clearest at degree 90. Under A, SCORE separates a mixed node from a pure node in the same dominant community in only `r p(cell(12,"A")$score)` of runs; SIMPLE detects the difference in `r p(cell(12,"A")$simple)` at its nominal cutoff. Under B, their detection rates are `r p(cell(12,"B")$score)` and `r p(cell(12,"B")$simple)`. For B the corresponding false-positive rates are `r p(cell(11,"B")$score)` and `r p(cell(11,"B")$simple)`. At degree 45, the false-positive rates for A are `r p(cell(2,"A")$score)` and `r p(cell(2,"A")$simple)`. The different operating sizes matter when comparing raw power; apparent agreement in an alternative condition can coexist with a different rate of false alarms.
 
-\newpage
 
 ## Sensitivity on the same graphs
 
@@ -147,7 +145,7 @@ ggplot(long,aes(Setting,Rate,colour=Method,linetype=pair,group=interaction(Metho
   theme_minimal(base_size=10) + theme(legend.position="bottom")
 ```
 
-At degree 45 and \(c=2\), increasing \(n\) from 420 to 1,500 changes pair A's SCORE detection rate from `r p(cell(4,"A")$score)` to `r p(cell(6,"A")$score)`, and SIMPLE's from `r p(cell(4,"A")$simple)` to `r p(cell(6,"A")$simple)`. The increase in graph size leaves the expected number of connections per node fixed. Changes in \(c\) at constant degree are also informative because increasing degree variation does not automatically reduce the connection budget. At \(c=1\) and \(c=4\), SCORE falsely separates the A pair in `r p(cell(7,"A")$score)` and `r p(cell(8,"A")$score)` of graphs, while SIMPLE rejects equal profiles in `r p(cell(7,"A")$simple)` and `r p(cell(8,"A")$simple)`. These comparisons depend on both the profiles and their projection into ratio space.
+At degree 45 and \(c=2\), increasing \(n\) from 420 to 1,500 changes pair A's SCORE detection rate from `r p(cell(4,"A")$score)` to `r p(cell(6,"A")$score)`, and SIMPLE's from `r p(cell(4,"A")$simple)` to `r p(cell(6,"A")$simple)`. The increase in graph size leaves the expected number of connections per node fixed. Holding mean degree fixed while varying \(c\) isolates changes in how unevenly connections are distributed across nodes. At \(c=1\) and \(c=4\), SCORE falsely separates the A pair in `r p(cell(7,"A")$score)` and `r p(cell(8,"A")$score)` of graphs, while SIMPLE rejects equal profiles in `r p(cell(7,"A")$simple)` and `r p(cell(8,"A")$simple)`.
 
 ## Mixed-node assignments
 
@@ -163,9 +161,8 @@ assignment$community <- factor(assignment$community)
 plot_data <- aggregate(fraction ~ condition+degree_label+profile+community,assignment,mean)
 ```
 
-The paired decisions describe two selected nodes. To see whether the assignment pattern extends to nodes with the same mixed profile, we aligned the three SCORE labels on the pure nodes, then averaged the share of each mixed profile assigned to each community. The group with profile \((0.2,0.6,0.2)\) was assigned to community 2 in 90.4% of cases at degree 45 and 98.6% at degree 90 in the different-profile condition. The equal-weight profile received labels in all three communities. Assigning it one label is part of constructing a partition, and does not indicate that one weight in its generating profile is larger.
+The paired decisions describe two selected nodes. To see whether the assignment pattern extends to nodes with the same mixed profile, we aligned the three SCORE labels on the pure nodes, then averaged the share of each mixed profile assigned to each community. The group with profile \((0.2,0.6,0.2)\) was assigned to community 2 in 90.4% of cases at degree 45 and 98.6% at degree 90 in the different-profile condition. The equal-weight profile received labels in all three communities.
 
-\newpage
 
 ```{r mixed-plot, fig.width=7, fig.height=4.1, fig.cap="Share of each mixed profile assigned to each SCORE community. The profile (0.6, 0.4, 0) appears once per graph in the different-profile condition."}
 ggplot(plot_data,aes(fraction,profile,fill=community)) +
@@ -189,9 +186,8 @@ knitr::kable(mixed_summary,row.names=FALSE,booktabs=TRUE,
   caption="Agreement with the largest membership weight in the different-profile condition. Monte Carlo SEs use within-graph averages.")
 ```
 
-Pure nodes have a known single label. Across the four shared baseline settings, mean pure-node error never exceeded 0.26%. That accuracy does not extend to the dominant label of every mixed profile. At degree 45, the two symmetric profiles with largest weight on communities 1 and 3 agreed with their largest-weight labels in about 79% of assignments. The same degree gave about 90% agreement for the community-2 profile. The cross-community probabilities differ between the middle and endpoint communities, so equal largest weights need not lead to equal classification errors.
+Across all 12 shared settings, the largest mean pure-node error was 0.64%, at \(c=4\) in the equal-profile condition. At the same size and expected degree, the error was 0.13% with \(c=1\). Degree heterogeneity raised the error roughly fivefold, even though the absolute error remained small. At degree 45, the two symmetric profiles with largest weight on communities 1 and 3 agreed with their largest-weight labels in about 79% of assignments. The same degree gave about 90% agreement for the community-2 profile. The cross-community probabilities differ between the middle and endpoint communities, so equal largest weights need not lead to equal classification errors.
 
-\newpage
 
 ## Why SIMPLE rejects too often in sparse graphs
 
@@ -205,7 +201,7 @@ knitr::kable(data.frame(Nodes=v$n,Variance=ifelse(v$method=="known","Estimated",
   caption="Replacing the estimated residual variance with the generating Bernoulli variance. Both versions use sample eigenvectors, sample eigenvalues and true K.")
 ```
 
-At degree 45 the estimated-variance test rejects equal profiles in 10.4% of graphs with \(n=800\). Using the generating edge variances \(H_{ij}(1-H_{ij})\) reduces that rate to 5.6%. At \(n=420\), the rate drops from 13.8% to 9.2%. Because all other parts of the statistic stay fixed, the changes isolate the contribution of the variance estimate in these settings. The smaller graph still over-rejects after this substitution, so other finite-sample effects remain. The generating variances are available only in simulation.
+At degree 45 the estimated-variance test rejects equal profiles in 10.4% of graphs with \(n=800\). Using the generating edge variances \(H_{ij}(1-H_{ij})\) reduces that rate to 5.6%. At \(n=420\), the rate drops from 13.8% to 9.2%. Because all other parts of the statistic stay fixed, the changes isolate the contribution of the variance estimate in these settings. The smaller graph still over-rejects after this substitution, so other finite-sample effects remain.
 
 ```{r qq, out.width="93%", fig.cap="Null Q–Q plots for the known-dimension statistic at expected degree 45. The diagonal is the chi-square reference."}
 knitr::include_graphics("SIMPLE_final/figures/null_qq.png")
@@ -213,7 +209,8 @@ knitr::include_graphics("SIMPLE_final/figures/null_qq.png")
 
 The quantile comparison makes the issue visible beyond a single significance level. In the more heterogeneous original design at \(n=420,c=4\), the false-positive rate reaches 19.2%. That original design varies degree heterogeneity without holding the expected degree fixed. The matched analysis above changes \(c\) at a fixed expected degree and helps separate heterogeneity from the accompanying change in the number of connections.
 
-\newpage
+
+\Needspace{8\baselineskip}
 
 ## Direction, dimension and profile separation
 
@@ -224,7 +221,7 @@ knitr::kable(dim_summary,row.names=FALSE,booktabs=TRUE,
   caption="Raw and applied dimensions across the controlled simulation settings.")
 ```
 
-Exactly one sample eigenvalue passed the cutoff on every controlled graph. The group means for the ratio of the third squared eigenvalue to the cutoff range from `r p(min(diagnostics$third_threshold_ratio))` to `r p(max(diagnostics$third_threshold_ratio))`. The higher spectral directions are weak relative to this threshold in the studied regimes. This is an empirical diagnosis of the cutoff, which is distinct from checking every assumption of the asymptotic theory. The minimum reduces the implemented threshold variant to \(K=2\) here. We supply \(K=3\) to both methods in the head-to-head results. The threshold variant below studies SIMPLE's sensitivity to dropping a direction; it is not the dimension setting used in that comparison.
+Exactly one sample eigenvalue passed the cutoff on every controlled graph. The group means for the ratio of the third squared eigenvalue to the cutoff range from `r sprintf("%.2f", min(diagnostics$third_threshold_ratio))` to `r sprintf("%.2f", max(diagnostics$third_threshold_ratio))`. The higher spectral directions are weak relative to this threshold in the studied regimes. The minimum reduces the implemented threshold variant to \(K=2\) here. We supply \(K=3\) to both methods in the head-to-head results.
 
 ```{r power-table}
 power$Pair <- ifelse(startsWith(power$method,"rotated"),"B","A")
@@ -238,7 +235,7 @@ knitr::kable(data.frame(Degree=v$target_degree,Pair=v$Pair,Dimension=v$K_choice,
   caption="Power at simulated 5% size. The 1,000 bootstrap draws resample whole null and alternative graphs separately and recalculate the cutoff.")
 ```
 
-At degree 90, removing the second ratio coordinate reduces calibrated power for A from 47.6% to 8.2%. For B, the known and threshold dimensions give 72.2% and 76.4%, with overlapping intervals. The two alternatives are equally far from the reference in membership space, but the remaining population ratio coordinate separates B more than A. This explains why equal distance in membership space can lead to very different power after dimension reduction.
+At degree 90, removing the second ratio coordinate reduces calibrated power for A from 47.6% to 8.2%. For B, the known and threshold dimensions give 72.2% and 76.4%, with overlapping intervals. The two alternatives are equally far from the reference in membership space. At degree 90, the mean absolute gap in the one population ratio coordinate retained at \(K=2\) was 0.076 for A and 0.959 for B. B retained a much larger separation along that coordinate, consistent with its higher power at \(K=2\).
 
 ```{r separation, fig.width=6.7, fig.height=2.5, fig.cap="SIMPLE rejection against profile separation in the original n = 420, c = 2 design. Vertical intervals are 1.96 Monte Carlo SEs. Distance zero is the null."}
 sep <- subset(original,n==420 & heterogeneity==2)
@@ -268,7 +265,7 @@ knitr::kable(cross_table, row.names=FALSE,booktabs=TRUE,
              caption="SIMPLE comparisons against the 44 conservative books in cluster 2. All adjustments use the full 5,460-pair family.")
 ```
 
-Four of the five books differ from most of their conservative-labelled counterparts under the BY adjustment. *Allies* has no adjusted rejections against those 44 books. Its placement in a different SCORE cluster is one example where the hard partition and the pairwise evidence differ. This analysis was selected after inspecting the partition, so the subset is descriptive. Across the whole network there were 155 BY rejections among conservative--conservative pairs and none among liberal--liberal pairs.
+Four of the five books differ from most of their conservative-labelled counterparts under the BY adjustment. *Allies* has no BY or Holm rejections among its comparisons with all 104 other books, including all 43 liberal books. It has just five co-purchase links, which provide limited information about its membership profile. The lack of rejections gives us no basis to conclude that its profile matches that of the conservative books. This analysis was selected after inspecting the partition, so the subset is descriptive. Across the whole network there were 155 BY rejections among conservative--conservative pairs and none among liberal--liberal pairs.
 
 ```{r books-heatmap, out.width="58%", fig.cap="Negative log-base-10 raw SIMPLE p-values, capped at 15. The red boundaries mark the SCORE partition. The diagonal is excluded from testing."}
 knitr::include_graphics("SCORE_revised/figures/political_books_SCORE_ordered_heatmap.png")
@@ -281,11 +278,11 @@ knitr::kable(data.frame(Group=ifelse(book_groups$same_SCORE_cluster,"Within","Be
   caption="Rejections within and between SCORE clusters after adjusting all 5,460 tests.")
 ```
 
-The deterministic two-center initialization and the 30-start fit agree on all pairwise cluster assignments. Increasing SIMPLE's covariance eigenvalue floor from \(10^{-10}\) to \(10^{-8}\) leaves every computed p-value unchanged at the saved precision. These checks address numerical stability. The chi-square approximation can still be inaccurate in a network of this size, and the pairwise tests share nodes and edges. We therefore show both the Benjamini--Yekutieli adjustment (Benjamini and Yekutieli, 2001) and Holm adjustment (Holm, 1979). A small p-value gives evidence of unequal profiles in the fitted dimension. The follow-up question of individual mixed membership requires estimating the weights themselves, for example with Mixed-SCORE (Jin, Ke and Luo, 2024).
+The deterministic two-center initialization and the 30-start fit agree on all pairwise cluster assignments. Increasing SIMPLE's covariance eigenvalue floor from \(10^{-10}\) to \(10^{-8}\) leaves every computed p-value unchanged at the saved precision. The chi-square approximation can still be inaccurate in a network of this size, and the pairwise tests share nodes and edges. We therefore show both the Benjamini--Yekutieli adjustment (Benjamini and Yekutieli, 2001) and Holm adjustment (Holm, 1979). A small p-value gives evidence of unequal profiles in the fitted dimension. The follow-up question of individual mixed membership requires estimating the weights themselves, for example with Mixed-SCORE (Jin, Ke and Luo, 2024).
 
 # Discussion and conclusions
 
-For a network-wide partition or a comparison involving a change in the dominant community, SCORE gives an interpretable starting point. At expected degree 90 its pair separation rate for B was near that of the SIMPLE decision, with fewer false positives in that condition. For a comparison within one dominant community, a cluster label cannot capture all profile information. At degree 90, SCORE rarely separated pair A, while known-dimension SIMPLE detected the difference in more than half the runs at the nominal cutoff. The calibrated power was 47.6%. Both numbers are worth reporting because the nominal test over-rejected under the null.
+For a network-wide partition or a comparison involving a change in the dominant community, SCORE gives an interpretable starting point. At expected degree 90 its pair separation rate for B was near that of the SIMPLE decision, with fewer false positives in that condition. For a comparison within one dominant community, a cluster label cannot capture all profile information. At degree 90, SCORE rarely separated pair A, while known-dimension SIMPLE detected the difference in more than half the runs at the nominal cutoff. Power was 47.6% after calibrating the cutoff to address the elevated false-positive rate.
 
 In our sparse comparisons, the choice involves errors as well as detections. At degree 45, a different SCORE label gave more false alarms than known-dimension SIMPLE for the A pair at \(n=800,c=2\). SIMPLE also had inflated null rejection, which improved when we supplied the true Bernoulli edge variances. Adding nodes without also increasing expected degree did little for power against A. Losing a ratio coordinate could erase most of the signal for A while leaving B detectable, so a practical application should examine what spectral information the proposed dimension retains.
 
@@ -295,7 +292,7 @@ The books show how to combine the methods: use the partition to orient the analy
 
 # Summary of contributions
 
-Zach Nguyen developed and ran SCORE's hard-membership experiments and the first shared-network SCORE analysis on 2,000 graphs across four settings. He wrote the political-books SCORE analysis, generated book cluster labels, and presented the SCORE section. Xiaoyang Hou implemented the SIMPLE tests and controlled simulations, computed the political-books pairwise tests, integrated the two sets of results, and presented the shared and real-data comparisons. Hou expanded the shared SCORE run to all 12 settings, summarized the mixed profiles and the pair decisions, and assembled the joint report from the two analyses.
+Zach Nguyen ([lmoswrld](https://github.com/lmoswrld)) developed and ran SCORE's hard-membership experiments and the first shared-network SCORE analysis on 2,000 graphs across four settings. He wrote the political-books SCORE analysis, generated book cluster labels, and presented the SCORE section. Xiaoyang Hou ([ShyannHou](https://github.com/ShyannHou)) implemented the SIMPLE tests and controlled simulations, computed the political-books pairwise tests, integrated the two sets of results, and presented the shared and real-data comparisons. Hou expanded the shared SCORE run to all 12 settings, summarized the mixed profiles and the pair decisions, and assembled the joint report from the two analyses. Hou committed the integrated analysis, report, and reproducibility scripts to the project repository.
 
 Code, data, and reproducible results are available in the [project repository](https://github.com/ShyannHou/STAT293-SCORE-SIMPLE-Final).
 

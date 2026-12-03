@@ -61,7 +61,7 @@ qq <- do.call(rbind,lapply(split(null,null$n),function(d) {
 }))
 p <- ggplot(qq,aes(theory,observed))+
   geom_abline(slope=1,intercept=0,linetype=2,color="gray50")+
-  geom_point(color=blue,size=.8)+facet_wrap(~n,nrow=1)+
+  geom_point(color=blue,size=.8)+facet_wrap(~n,nrow=1,labeller=label_both)+
   labs(x="Chi-square(2) quantile",y="Observed G quantile")+base
 ggsave("figures/null_qq.png",p,width=9,height=3.6,dpi=220)
 

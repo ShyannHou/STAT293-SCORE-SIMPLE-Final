@@ -1,5 +1,4 @@
-# Diagnostic comparison after simulation-only null calibration. This does not
-# replace the paper's chi-square test or provide a real-data calibration rule.
+# Estimate calibrated power with separate null and alternative graphs.
 source("../00_requirements.R")
 dir.create("figures", showWarnings=FALSE)
 raw <- read.csv("results/controlled_raw.csv")

@@ -6,8 +6,7 @@ blue <- "#003DA5"; red <- "#E4002B"
 base <- theme_minimal(base_size=14)+theme(panel.grid.minor=element_blank(),legend.position="top")
 dcbm <- read.csv("results/DCBM_summary.csv")
 
-# Plot DCBM means with Monte Carlo intervals. These bars describe uncertainty
-# in the mean, not the SD across individual random network realizations.
+# Plot DCBM means with Monte Carlo intervals.
 plot_dcbm <- function(experiment,x,xlabel,file) {
   d <- dcbm[dcbm$experiment==experiment,]
   points <- rbind(data.frame(x=d[[x]],rate=d$mean_error,se=d$mcse_error,metric="Clustering error"),
@@ -66,10 +65,10 @@ p <- ggplot(heat,aes(as.integer(i),as.integer(j),fill=value))+geom_raster()+coor
   geom_vline(xintercept=boundary,color=red,linewidth=.4)+
   geom_hline(yintercept=boundary,color=red,linewidth=.4)+
   scale_fill_gradient(low="white",high=blue)+
-  labs(x="Books ordered by SCORE cluster and ratio",y=NULL,fill="-log10(p)\ncap 15")+base
+  labs(x="Books ordered by SCORE cluster and ratio",y="Books ordered by SCORE cluster and ratio",fill="-log10(p)\ncap 15")+base
 ggsave("figures/political_books_SCORE_ordered_heatmap.png",p,width=6.5,height=4.4,dpi=220)
 
-# A reproducible illustration from an actual shared network, not invented data.
+# Plot the SCORE ratios for a shared network.
 source("code/04_shared_network.R")
 source("code/02_score_algorithm.R")
 net <- get_shared_network(12,1)
@@ -94,8 +93,7 @@ if(requireNamespace("igraph",quietly=TRUE)) {
   dev.off()
 }
 
-# Prespecified pairs on shared alternative graphs. These cluster-conditioned
-# summaries are descriptive; no selectively valid test is asserted.
+# Summarize the prespecified pairs in the shared alternative graphs.
 shared <- read.csv("results/SCORE_shared_raw.csv")
 manifest <- read.csv("../results/network_manifest.csv")
 calibrated <- read.csv("../SIMPLE_final/results/size_adjusted_power.csv")

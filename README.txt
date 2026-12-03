@@ -2,6 +2,11 @@ STAT 293 final project
 When does a shared cluster label hide a membership difference?
 Xiaoyang Hou and Zach Nguyen
 
+Contributors
+  Xiaoyang Hou (ShyannHou) and Zach Nguyen (lmoswrld).
+  SCORE_original/ is the intended location for the original SCORE analysis
+  when Zach adds his files. The report uses the integrated SCORE_revised/ code.
+
 Report and presentation
   FinalReport.Rmd / FinalReport.pdf    Joint report and knitted PDF.
   FinalPresentation.pdf             Deck used in the December presentation.
@@ -103,11 +108,8 @@ Caches and runtime
   The mixed-profile stage can also reuse results/score_mixed_assignments.csv.
   Use --fresh to bypass all caches, or remove only the setting CSV you intend
   to rerun. Rerun from the root to propagate any changes to figures and tables.
-  The complete cached workflow took about 15 seconds in a clean clone on the
-  development Mac. The independent
-  simulation checks took about 14 minutes in overlapping jobs using R 4.5.3
-  on Apple Silicon, with Accelerate for the later jobs. Allow tens of minutes
-  for a serial run or a different BLAS implementation.
+  The cached workflow took about 15 seconds in a clean clone. Allow tens of
+  minutes for a full rerun, depending on hardware and parallel support.
   The replicate helper uses up to five or six workers on macOS and Linux,
   depending on the stage, and runs serially on Windows.
 
