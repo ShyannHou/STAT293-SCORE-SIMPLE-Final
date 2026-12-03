@@ -39,6 +39,13 @@ dimension <- read.csv(file.path(simple,"controlled_dimension_counts.csv"))
 original <- read.csv(file.path(simple,"final_simulation_summary.csv"))
 power <- read.csv(file.path(simple,"size_adjusted_power.csv"))
 book_groups <- read.csv("SCORE_revised/results/political_books_SCORE_SIMPLE_comparison.csv")
+score_shared <- read.csv("SCORE_revised/results/SCORE_shared_summary.csv")
+score_equal_45 <- subset(score_shared, n == 800 & target_degree == 45 & !alternative)
+original_null <- subset(original, n == 420 & heterogeneity == 4 & null)
+degree90_power <- subset(power, n == 800 & target_degree == 90 & c == 2)
+power90 <- setNames(degree90_power$adjusted_power, degree90_power$method)
+gap90 <- subset(controlled, n == 800 & target_degree == 90 & c == 2 &
+                           alternative & method == "known")
 ```
 
 # Introduction
@@ -159,9 +166,11 @@ assignment$degree_label <- paste("Expected degree",assignment$degree)
 assignment$profile <- profile_label(assignment$profile)
 assignment$community <- factor(assignment$community)
 plot_data <- aggregate(fraction ~ condition+degree_label+profile+community,assignment,mean)
+ref_assignments <- subset(mixed, alternative & profile == "0.2, 0.6, 0.2")
+ref_agreement <- tapply(ref_assignments$cluster2, ref_assignments$degree, mean)
 ```
 
-The paired decisions describe two selected nodes. To see whether the assignment pattern extends to nodes with the same mixed profile, we aligned the three SCORE labels on the pure nodes, then averaged the share of each mixed profile assigned to each community. The group with profile \((0.2,0.6,0.2)\) was assigned to community 2 in 90.4% of cases at degree 45 and 98.6% at degree 90 in the different-profile condition. The equal-weight profile received labels in all three communities.
+The paired decisions describe two selected nodes. To see whether the assignment pattern extends to nodes with the same mixed profile, we aligned the three SCORE labels on the pure nodes, then averaged the share of each mixed profile assigned to each community. The group with profile \((0.2,0.6,0.2)\) was assigned to community 2 in `r p(ref_agreement[["45"]])` of cases at degree 45 and `r p(ref_agreement[["90"]])` at degree 90 in the different-profile condition. The equal-weight profile received labels in all three communities.
 
 
 ```{r mixed-plot, fig.width=7, fig.height=4.1, fig.cap="Share of each mixed profile assigned to each SCORE community. The profile (0.6, 0.4, 0) appears once per graph in the different-profile condition."}
@@ -186,7 +195,7 @@ knitr::kable(mixed_summary,row.names=FALSE,booktabs=TRUE,
   caption="Agreement with the largest membership weight in the different-profile condition. Monte Carlo SEs use within-graph averages.")
 ```
 
-Across all 12 shared settings, the largest mean pure-node error was 0.64%, at \(c=4\) in the equal-profile condition. At the same size and expected degree, the error was 0.13% with \(c=1\). Degree heterogeneity raised the error roughly fivefold, even though the absolute error remained small. At degree 45, the two symmetric profiles with largest weight on communities 1 and 3 agreed with their largest-weight labels in about 79% of assignments. The same degree gave about 90% agreement for the community-2 profile. The cross-community probabilities differ between the middle and endpoint communities, so equal largest weights need not lead to equal classification errors.
+Across all 12 shared settings, the largest mean pure-node error was `r p(max(score_shared$mean_error), 2)`, at \(c=4\) in the equal-profile condition. At the same size and expected degree, the error was `r p(score_equal_45$mean_error[score_equal_45$c == 1], 2)` with \(c=1\). Degree heterogeneity raised the error roughly fivefold, even though the absolute error remained small. At degree 45, the two symmetric profiles with largest weight on communities 1 and 3 agreed with their largest-weight labels in about 79% of assignments. The same degree gave about 90% agreement for the community-2 profile. The cross-community probabilities differ between the middle and endpoint communities, so equal largest weights need not lead to equal classification errors.
 
 
 ## Why SIMPLE rejects too often in sparse graphs
@@ -207,7 +216,7 @@ At degree 45 the estimated-variance test rejects equal profiles in 10.4% of grap
 knitr::include_graphics("SIMPLE_final/figures/null_qq.png")
 ```
 
-The quantile comparison makes the issue visible beyond a single significance level. In the more heterogeneous original design at \(n=420,c=4\), the false-positive rate reaches 19.2%. That original design varies degree heterogeneity without holding the expected degree fixed. The matched analysis above changes \(c\) at a fixed expected degree and helps separate heterogeneity from the accompanying change in the number of connections.
+The quantile comparison makes the issue visible beyond a single significance level. In the more heterogeneous original design at \(n=420,c=4\), the false-positive rate reaches `r p(original_null$rejection)`. That original design varies degree heterogeneity without holding the expected degree fixed. The matched analysis above changes \(c\) at a fixed expected degree and helps separate heterogeneity from the accompanying change in the number of connections.
 
 
 \Needspace{8\baselineskip}
@@ -235,7 +244,7 @@ knitr::kable(data.frame(Degree=v$target_degree,Pair=v$Pair,Dimension=v$K_choice,
   caption="Power at simulated 5% size. The 1,000 bootstrap draws resample whole null and alternative graphs separately and recalculate the cutoff.")
 ```
 
-At degree 90, removing the second ratio coordinate reduces calibrated power for A from 47.6% to 8.2%. For B, the known and threshold dimensions give 72.2% and 76.4%, with overlapping intervals. The two alternatives are equally far from the reference in membership space. At degree 90, the mean absolute gap in the one population ratio coordinate retained at \(K=2\) was 0.076 for A and 0.959 for B. B retained a much larger separation along that coordinate, consistent with its higher power at \(K=2\).
+At degree 90, removing the second ratio coordinate reduces calibrated power for A from `r p(power90[["known"]])` to `r p(power90[["estimated"]])`. For B, the known and threshold dimensions give `r p(power90[["rotated_known"]])` and `r p(power90[["rotated_estimated"]])`, with overlapping intervals. The two alternatives are equally far from the reference in membership space. At degree 90, the mean absolute gap in the one population ratio coordinate retained at \(K=2\) was `r sprintf("%.3f", gap90$population_gap_A_K2)` for A and `r sprintf("%.3f", gap90$population_gap_B_K2)` for B. B retained a much larger separation along that coordinate, consistent with its higher power at \(K=2\).
 
 ```{r separation, fig.width=6.7, fig.height=2.5, fig.cap="SIMPLE rejection against profile separation in the original n = 420, c = 2 design. Vertical intervals are 1.96 Monte Carlo SEs. Distance zero is the null."}
 sep <- subset(original,n==420 & heterogeneity==2)
@@ -282,7 +291,7 @@ The deterministic two-center initialization and the 30-start fit agree on all pa
 
 # Discussion and conclusions
 
-For a network-wide partition or a comparison involving a change in the dominant community, SCORE gives an interpretable starting point. At expected degree 90 its pair separation rate for B was near that of the SIMPLE decision, with fewer false positives in that condition. For a comparison within one dominant community, a cluster label cannot capture all profile information. At degree 90, SCORE rarely separated pair A, while known-dimension SIMPLE detected the difference in more than half the runs at the nominal cutoff. Power was 47.6% after calibrating the cutoff to address the elevated false-positive rate.
+For a network-wide partition or a comparison involving a change in the dominant community, SCORE gives an interpretable starting point. At expected degree 90 its pair separation rate for B was near that of the SIMPLE decision, with fewer false positives in that condition. For a comparison within one dominant community, a cluster label cannot capture all profile information. At degree 90, SCORE rarely separated pair A, while known-dimension SIMPLE detected the difference in more than half the runs at the nominal cutoff. Power was `r p(power90[["known"]])` after calibrating the cutoff to address the elevated false-positive rate.
 
 In our sparse comparisons, the choice involves errors as well as detections. At degree 45, a different SCORE label gave more false alarms than known-dimension SIMPLE for the A pair at \(n=800,c=2\). SIMPLE also had inflated null rejection, which improved when we supplied the true Bernoulli edge variances. Adding nodes without also increasing expected degree did little for power against A. Losing a ratio coordinate could erase most of the signal for A while leaving B detectable, so a practical application should examine what spectral information the proposed dimension retains.
 

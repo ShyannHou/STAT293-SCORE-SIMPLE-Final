@@ -62,10 +62,10 @@ matrix <- matrix+t(matrix)
 heat <- as.data.frame(as.table(matrix[ord,ord]));names(heat)<-c("i","j","value")
 boundary <- sum(labels$score_cluster==min(labels$score_cluster))+.5
 p <- ggplot(heat,aes(as.integer(i),as.integer(j),fill=value))+geom_raster()+coord_equal()+
-  geom_vline(xintercept=boundary,color=red,linewidth=.4)+
-  geom_hline(yintercept=boundary,color=red,linewidth=.4)+
+  geom_vline(xintercept=boundary,color="#D73027",linewidth=.7)+
+  geom_hline(yintercept=boundary,color="#D73027",linewidth=.7)+
   scale_fill_gradient(low="white",high=blue)+
-  labs(x="Books ordered by SCORE cluster and ratio",y="Books ordered by SCORE cluster and ratio",fill="-log10(p)\ncap 15")+base
+  labs(x="Books ordered by SCORE cluster and ratio",y="Books (same order)",fill="-log10(p)\ncap 15")+base
 ggsave("figures/political_books_SCORE_ordered_heatmap.png",p,width=6.5,height=4.4,dpi=220)
 
 # Plot the SCORE ratios for a shared network.
