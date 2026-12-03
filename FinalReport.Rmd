@@ -303,7 +303,9 @@ The books show how to combine the methods: use the partition to orient the analy
 
 Zach Nguyen ([lmoswrld](https://github.com/lmoswrld)) developed and ran SCORE's hard-membership experiments and the first shared-network SCORE analysis on 2,000 graphs across four settings. He wrote the political-books SCORE analysis, generated book cluster labels, and presented the SCORE section. Xiaoyang Hou ([ShyannHou](https://github.com/ShyannHou)) implemented the SIMPLE tests and controlled simulations, computed the political-books pairwise tests, integrated the two sets of results, and presented the shared and real-data comparisons. Hou expanded the shared SCORE run to all 12 settings, summarized the mixed profiles and the pair decisions, and assembled the joint report from the two analyses. Hou committed the integrated analysis, report, and reproducibility scripts to the project repository.
 
-Code, data, and reproducible results are available in the [project repository](https://github.com/ShyannHou/STAT293-SCORE-SIMPLE-Final).
+The GitHub repository contains the code, data, and reproducible results.
+
+<https://github.com/ShyannHou/STAT293-SCORE-SIMPLE-Final>
 
 # References
 
