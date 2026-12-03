@@ -1,4 +1,5 @@
-# Two-community DCBM experiments. Each setting has its own graph and clustering seeds.
+# Two-community DCBM experiments. Each setting has its own graph
+# and clustering seeds.
 source("../common/runtime.R")
 source("code/01_generate_dcbm.R")
 source("code/02_score_algorithm.R")
@@ -15,8 +16,8 @@ settings <- rbind(base,hetero,separation,sparsity,size)
 settings$setting_id <- seq_len(nrow(settings))
 write.csv(settings,"results/DCBM_settings.csv",row.names=FALSE)
 
-# One graph in the original max-normalized lognormal model. Return scores,
-# density diagnostics, actual initialization and any captured warning/error.
+# Simulate one graph with max-normalized lognormal degree scales.
+# Return scores, density, initialization, and any warnings or errors.
 one_dcbm <- function(s,b) {
   graph_seed <- 293700000+s$setting_id*10000+b
   score_seed <- 393700000+s$setting_id*10000+b

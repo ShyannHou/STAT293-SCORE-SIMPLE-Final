@@ -15,8 +15,7 @@ out <- lapply(which(settings$alternative),function(k) {
   thresholds <- vapply(methods,function(m) quantile(null[[m]],.05,type=8),numeric(1))
   rates <- vapply(names(methods),function(m)
     mean(alt[[methods[[m]]]]<thresholds[m]),numeric(1))
-  # Resample whole graphs jointly across methods. Two independent samples
-  # propagate both null-cutoff uncertainty and alternative rejection uncertainty.
+  # Bootstrap null and alternative graphs separately to re-estimate the cutoff.
   boot <- replicate(1000,{
     ni <- sample.int(500,500,replace=TRUE)
     ai <- sample.int(500,500,replace=TRUE)

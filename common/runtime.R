@@ -8,6 +8,7 @@ replicate_graphs <- function(repetitions, run, workers=5L) {
   parallel::mclapply(indices, run, mc.cores=cores)
 }
 
+# TRUE if a cached result file exists and --fresh was not requested.
 reuse_results <- function(file) {
   file.exists(file) && Sys.getenv("STAT293_FRESH") != "1"
 }

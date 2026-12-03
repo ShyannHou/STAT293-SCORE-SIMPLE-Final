@@ -3,6 +3,7 @@ if (!file.exists("FinalReport.Rmd")) stop("Run from the submission root.")
 if ("--fresh" %in% commandArgs(trailingOnly=TRUE)) Sys.setenv(STAT293_FRESH="1")
 root <- getwd()
 
+# Run one script with Rscript from the given folder; stop if it fails.
 run <- function(directory, script) {
   setwd(file.path(root, directory))
   on.exit(setwd(root))

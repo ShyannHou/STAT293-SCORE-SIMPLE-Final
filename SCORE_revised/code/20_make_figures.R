@@ -1,4 +1,4 @@
-# Create final figures from the regenerated CSVs. No simulation is run here.
+# Create figures from the saved CSVs.
 if(!requireNamespace("ggplot2",quietly=TRUE)) stop("Install ggplot2 to make figures.")
 library(ggplot2)
 dir.create("figures",showWarnings=FALSE)

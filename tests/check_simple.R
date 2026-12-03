@@ -31,7 +31,7 @@ direct_cov <- (B*rep(variance,each=K-1)) %*% t(B)
 relative_error <- norm(formula_cov-direct_cov,"F")/norm(formula_cov,"F")
 stopifnot(relative_error<1e-7)
 
-# Shared-edge and sign/index changes are common sources of silent errors.
+# Check the shared edge, node swap, sign flips and node reordering.
 shared <- which(incident[,1]==min(i,j) & incident[,2]==max(i,j))
 stopifnot(length(shared)==1, sum(B[,shared]^2)>0)
 swapped <- test_pair(prepared,j,i)

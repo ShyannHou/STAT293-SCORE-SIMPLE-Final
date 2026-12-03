@@ -99,8 +99,8 @@ estimate_sigma1 <- function(A, i, j, values, vectors,
 
 # Ratio covariance for nodes i and j of A. Eq. (22) gives the coefficients
 # below, and eq. (29) combines their edge variances with raw sample eigenvalue
-# denominators. Needs at least two retained eigenpairs. The result holds the stabilized covariance
-# (with eigenvalue_floor), refined eigenvalues, and residuals.
+# denominators. Provide at least two retained eigenpairs. Returns the
+# stabilized covariance, refined eigenvalues, and residuals.
 estimate_sigma2 <- function(A, i, j, values, vectors,
                             eigenvalue_floor = 1e-10) {
   K <- length(values)

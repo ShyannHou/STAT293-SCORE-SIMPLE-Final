@@ -16,6 +16,7 @@ pair_summary <- do.call(rbind, lapply(split(pair_rows, list(pair_rows$setting_id
                difference=mean(delta),se=sd(delta)/sqrt(nrow(d)),reps=nrow(d))
   }))
 stopifnot(all(pair_summary$reps==500))
+# Format a proportion as a percentage string with the requested decimal places.
 p <- function(x, digits=1) sprintf("%.*f%%",digits,100*x)
 # Read one pair-wise summary row by its simulation setting and letter.
 cell <- function(id, letter) {

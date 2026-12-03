@@ -54,7 +54,7 @@ p <- ggplot(geometry,aes(direction,rate,color=dimension,group=dimension))+
   labs(x="Alternative profile; reference = (.2, .6, .2)",y="Power",color=NULL)+base
 ggsave("figures/alternative_direction.png",p,width=9,height=3.5,dpi=220)
 
-# Null quantiles check the full reference shape, not only the 5% tail.
+# Q-Q plot of null G against chi-square(2).
 null <- subset(raw,!alternative & target_degree==45 & c==2)
 qq <- do.call(rbind,lapply(split(null,null$n),function(d) {
   data.frame(n=d$n[1],theory=qchisq(ppoints(nrow(d)),df=2),observed=sort(d$G))
@@ -70,7 +70,7 @@ dimension <- raw |>
   dplyr::summarise(networks=dplyr::n(),.groups="drop")
 write.csv(dimension,"results/controlled_dimension_counts.csv",row.names=FALSE)
 
-# Presentation table: diagnostics from null networks, to avoid duplicate rows.
+# Presentation table: diagnostics from null networks.
 diagnostics <- subset(summary,!alternative & method=="known")
 diagnostic_table <- diagnostics[,c("n","target_degree","c","mean_degree",
                                     "K_accuracy","K_mean","floor_rate","mean_theta_cv",

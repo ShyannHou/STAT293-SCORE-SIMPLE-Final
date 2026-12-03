@@ -100,8 +100,7 @@ parts <- lapply(seq_len(nrow(settings)),function(k) {
 raw <- do.call(rbind,parts)
 write.csv(raw,"results/controlled_raw.csv",row.names=FALSE)
 
-# Wilson intervals describe Monte Carlo uncertainty across independent graphs.
-# The network is the unit for computing these intervals.
+# 95% Wilson interval for a rejection rate over B graphs.
 wilson <- function(x,B) {
   p <- x/B; z <- qnorm(.975)
   center <- (p+z^2/(2*B))/(1+z^2/B)

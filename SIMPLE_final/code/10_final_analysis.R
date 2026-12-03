@@ -7,8 +7,6 @@ source("code/02_functions_simple_test.R")
 source("code/03_prepared_network.R")
 dir.create("results", showWarnings = FALSE)
 
-# Reuse the eigensystem and residual variances when testing several pairs.
-# Shared helpers live in 03_prepared_network.R.
 
 # One independent network. Profiles of nodes 1 and 2 are explicitly controlled.
 # Return known-K and estimated-K results with the same null/alternative pair.

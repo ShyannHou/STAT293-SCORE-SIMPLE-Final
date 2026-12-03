@@ -1,4 +1,4 @@
-# Recompute SCORE labels and join them to all 5,460 updated SIMPLE tests.
+# Recompute SCORE labels and join them to all 5,460 SIMPLE tests.
 source("code/02_score_algorithm.R")
 A <- as.matrix(read.csv("../SIMPLE_final/results/books_adjacency.csv",check.names=FALSE))
 dimnames(A) <- NULL
