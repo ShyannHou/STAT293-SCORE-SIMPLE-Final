@@ -1,28 +1,42 @@
-# Run from the submission root. Use --fresh to ignore all condition caches.
-if (!file.exists("FinalReport.Rmd")) stop("Run from the submission root.")
-if ("--fresh" %in% commandArgs(trailingOnly=TRUE)) Sys.setenv(STAT293_FRESH="1")
-root <- getwd()
+# Run the local SCORE experiments from the project root.
+# Optional partner analyses run when their handoff paths are configured.
 
-# Run one script with Rscript from the given folder; stop if it fails.
-run <- function(directory, script) {
-  setwd(file.path(root, directory))
-  on.exit(setwd(root))
-  message(directory, "/", script)
-  status <- system2(file.path(R.home("bin"), "Rscript"), c("--vanilla", shQuote(script)))
-  if (status != 0L) stop("Could not complete ", directory, "/", script)
+if (!file.exists("00_requirements.R")) {
+  stop("Run this script from the Final_Project_updated project root.")
 }
 
-run(".", "00_requirements.R")
-for (script in c("../tests/check_simple.R", "code/10_final_analysis.R",
-                 "code/11_controlled_analysis.R", "code/20_figures.R",
-                 "code/21_controlled_figures.R", "code/22_size_adjusted_power.R")) {
-  run("SIMPLE_final", script)
+source("00_requirements.R")
+dir.create("SCORE_results/raw", recursive = TRUE, showWarnings = FALSE)
+dir.create("SCORE_results/tables", recursive = TRUE, showWarnings = FALSE)
+dir.create("SCORE_results/plots", recursive = TRUE, showWarnings = FALSE)
+
+experiments <- c(
+  "01_baseline.R",
+  "02_degree_heterogeneity.R",
+  "03_community_separation.R",
+  "04_network_sparsity.R",
+  "05_network_size.R"
+)
+for (experiment in experiments) {
+  message("Running ", experiment)
+  source(file.path("experiments", experiment), local = FALSE)
 }
-run(".", "11_refresh_shared_inputs.R")
-for (script in c("../tests/check_score.R", "code/10_run_dcbm_experiments.R",
-                 "code/11_run_shared_experiments.R", "code/12_political_books.R",
-                 "code/20_make_figures.R")) {
-  run("SCORE_revised", script)
+
+partner_root <- Sys.getenv("SCORE_PARTNER_DIR", "")
+if (nzchar(partner_root)) {
+  message("Running political-books SCORE analysis")
+  Sys.setenv(SCORE_POLITICAL_BOOKS_DIR = file.path(partner_root, "01_political_books"))
+  source("real_data/political_books.R", local = FALSE)
+} else {
+  message("Skipping political-books analysis; set SCORE_PARTNER_DIR to the unzipped STAT293_for_Zach folder.")
 }
-run(".", "12_score_mixed_membership.R")
-rmarkdown::render("FinalReport.Rmd", quiet=TRUE)
+
+shared_dir <- Sys.getenv("SCORE_SHARED_DIR", "")
+if (nzchar(shared_dir)) {
+  message("Running partner shared-network comparison (2,000 networks)")
+  source("experiments/06_partner_shared_comparison.R", local = FALSE)
+} else {
+  message("Skipping partner simulations; set SCORE_SHARED_DIR to STAT293_for_Zach/02_simulations to run them separately.")
+}
+
+message("Requested SCORE analyses completed.")
