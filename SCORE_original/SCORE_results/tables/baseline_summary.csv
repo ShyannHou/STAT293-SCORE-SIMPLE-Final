@@ -1,0 +1,2 @@
+"repetitions","mean_error","sd_error","mcse_error","mean_ari","sd_ari","mcse_ari","mean_degree","mean_density","mean_expected_degree","mean_theta_cv"
+100,0.17328,0.134112125560004,0.0134112125560004,0.497176674663654,0.245904646580306,0.0245904646580306,8.21932,0.0164715831663327,8.21049188610691,0.58883681353755
