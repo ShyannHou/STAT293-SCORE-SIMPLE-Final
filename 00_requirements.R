@@ -1,5 +1,5 @@
 required_packages <- c(
-  "ggplot2", "dplyr", "scales", "igraph", "knitr", "rmarkdown", "purr", "clue"
+  "ggplot2", "dplyr", "scales", "igraph", "knitr", "rmarkdown"
 )
 
 missing_packages <- required_packages[
